@@ -2,19 +2,20 @@
   "version": 1,
   "plan": {
     "version": 1,
-    "as_of": "2026-11-27",
-    "generated_at": "2026-11-27T22:42:01.964676+08:00",
+    "as_of": "2026-12-11",
+    "generated_at": "2026-12-12T20:09:56.004811+08:00",
     "enabled": true,
     "status": "armed",
-    "target_date": "2026-11-30",
-    "scheduled_at": "2026-11-30T14:50:00+08:00",
+    "target_date": "2026-12-14",
+    "scheduled_at": "2026-12-14T14:50:00+08:00",
     "reasons": [
-      "休市后首个交易日：检查间断仓退出或接续"
+      "休市后首个交易日：检查间断仓退出或接续",
+      "趋势前提允许主策略触发：复核次日开盘信号"
     ],
     "timezone": "Asia/Shanghai",
     "snapshot_time": "14:50",
     "cutoff_time": "15:00",
-    "next_session": "2026-12-01",
+    "next_session": "2026-12-15",
     "gap_entry": false,
     "gap_exit": true,
     "main_next_eligible": true
@@ -143,5 +144,5 @@
     "next_main_signal": false,
     "threshold_note": "在其他条件固定时，单一标的收盘价变化不会改变当前交易安排。"
   },
-  "updated_at": "2026-11-30T14:56:35.776962+08:00"
+  "updated_at": "2026-12-12T20:09:56.065183+08:00"
 }
