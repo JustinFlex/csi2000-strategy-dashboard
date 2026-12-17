@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-16 21:09 CST",
-  "as_of": "2026-12-16",
+  "generated_at": "2026-12-17 21:07 CST",
+  "as_of": "2026-12-17",
   "display_version": "entry_close_20260922",
   "backtest": {
     "as_of": "2026-09-22",
@@ -16,7 +16,7 @@
     ]
   },
   "decision": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "next_checkpoint": "2026-12-18",
     "target_entry_date": "2026-12-18",
     "target_exit_date": "2026-12-21",
@@ -17354,6 +17354,14 @@
         "low": 2569.7046,
         "close": 2596.9896,
         "amount": 271313851.56
+      },
+      {
+        "date": "2026-12-17",
+        "open": 2607.0209,
+        "high": 2630.4677,
+        "low": 2602.3965,
+        "close": 2613.1598,
+        "amount": 275584504.12
       }
     ],
     "trades": [
@@ -19752,65 +19760,65 @@
     {
       "key": "csi1000",
       "source_file": "csi1000.csv",
-      "rows": 4117,
+      "rows": 4118,
       "start": "2010-01-04",
-      "end": "2026-12-16"
+      "end": "2026-12-17"
     },
     {
       "key": "csi2000",
       "source_file": "csi2000_index.csv",
-      "rows": 3151,
+      "rows": 3152,
       "start": "2013-12-31",
-      "end": "2026-12-16"
+      "end": "2026-12-17"
     },
     {
       "key": "csi300",
       "source_file": "index_daily_000300_SH.csv",
-      "rows": 4117,
+      "rows": 4118,
       "start": "2010-01-04",
-      "end": "2026-12-16"
+      "end": "2026-12-17"
     },
     {
       "key": "csi500",
       "source_file": "index_daily_000905_SH.csv",
-      "rows": 4117,
+      "rows": 4118,
       "start": "2010-01-04",
-      "end": "2026-12-16"
+      "end": "2026-12-17"
     },
     {
       "key": "etf159531",
       "source_file": "csi2000_etf.csv",
-      "rows": 785,
+      "rows": 786,
       "start": "2023-09-18",
-      "end": "2026-12-16"
+      "end": "2026-12-17"
     },
     {
       "key": "hsi",
       "source_file": "index_global_HSI.csv",
-      "rows": 4154,
+      "rows": 4155,
       "start": "2010-02-01",
-      "end": "2026-12-16"
+      "end": "2026-12-17"
     },
     {
       "key": "hktech",
       "source_file": "index_global_HKTECH.csv",
-      "rows": 1572,
+      "rows": 1573,
       "start": "2020-07-27",
-      "end": "2026-12-16"
+      "end": "2026-12-17"
     },
     {
       "key": "dji",
       "source_file": "index_global_DJI.csv",
-      "rows": 4155,
+      "rows": 4156,
       "start": "2010-07-01",
-      "end": "2026-12-15"
+      "end": "2026-12-16"
     },
     {
       "key": "ftse",
       "source_file": "index_global_FTSE.csv",
-      "rows": 4158,
+      "rows": 4159,
       "start": "2010-07-01",
-      "end": "2026-12-15"
+      "end": "2026-12-16"
     }
   ],
   "public_scope": "Published data includes aggregate strategy metrics, CSI2000 candles, and historical trade records."

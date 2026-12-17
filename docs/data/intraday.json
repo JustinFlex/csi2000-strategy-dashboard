@@ -2,22 +2,23 @@
   "version": 1,
   "plan": {
     "version": 1,
-    "as_of": "2026-12-16",
-    "generated_at": "2026-12-16T21:09:37.986283+08:00",
+    "as_of": "2026-12-17",
+    "generated_at": "2026-12-17T21:07:13.695743+08:00",
     "enabled": true,
     "status": "armed",
-    "target_date": "2026-12-17",
-    "scheduled_at": "2026-12-17T14:50:00+08:00",
+    "target_date": "2026-12-18",
+    "scheduled_at": "2026-12-18T14:50:00+08:00",
     "reasons": [
-      "复核晚间更新后才收盘的海外主策略信号"
+      "休市前交易日：确认间断腿是否参与",
+      "趋势前提允许主策略触发：复核次日开盘信号"
     ],
     "timezone": "Asia/Shanghai",
     "snapshot_time": "14:50",
     "cutoff_time": "15:00",
-    "next_session": "2026-12-18",
-    "gap_entry": false,
+    "next_session": "2026-12-21",
+    "gap_entry": true,
     "gap_exit": false,
-    "main_next_eligible": false
+    "main_next_eligible": true
   },
   "latest": {
     "status": "unavailable",
@@ -148,5 +149,5 @@
       "overseas_status": "pending"
     }
   },
-  "updated_at": "2026-12-17T14:57:53.182393+08:00"
+  "updated_at": "2026-12-17T21:07:13.762598+08:00"
 }
