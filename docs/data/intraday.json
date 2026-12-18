@@ -2,22 +2,23 @@
   "version": 1,
   "plan": {
     "version": 1,
-    "as_of": "2026-12-17",
-    "generated_at": "2026-12-17T21:07:13.695743+08:00",
+    "as_of": "2026-12-18",
+    "generated_at": "2026-12-18T21:08:54.992544+08:00",
     "enabled": true,
     "status": "armed",
-    "target_date": "2026-12-18",
-    "scheduled_at": "2026-12-18T14:50:00+08:00",
+    "target_date": "2026-12-21",
+    "scheduled_at": "2026-12-21T14:50:00+08:00",
     "reasons": [
-      "休市前交易日：确认间断腿是否参与",
+      "复核晚间更新后才收盘的海外主策略信号",
+      "休市后首个交易日：检查间断仓退出或接续",
       "趋势前提允许主策略触发：复核次日开盘信号"
     ],
     "timezone": "Asia/Shanghai",
     "snapshot_time": "14:50",
     "cutoff_time": "15:00",
-    "next_session": "2026-12-21",
-    "gap_entry": true,
-    "gap_exit": false,
+    "next_session": "2026-12-22",
+    "gap_entry": false,
+    "gap_exit": true,
     "main_next_eligible": true
   },
   "latest": {
@@ -178,7 +179,13 @@
     "next_main_signal": false,
     "predicted_gap_pct": 1.031037837197782,
     "prediction_threshold_pct": 0.3,
-    "raw_gap_action": "TRADE"
+    "raw_gap_action": "TRADE",
+    "close_confirmation": {
+      "date": "2026-12-18",
+      "action": "TRADE",
+      "changed": false,
+      "label": "Tushare正式收盘的原始间断信号（不含组合占用与冷却）"
+    }
   },
-  "updated_at": "2026-12-18T14:58:23.515575+08:00"
+  "updated_at": "2026-12-18T21:08:55.065288+08:00"
 }
