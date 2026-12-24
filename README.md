@@ -13,6 +13,7 @@ cache, and backtest detail files are kept out of the public repository.
 Published content:
 
 - `docs/index.html`
+- `docs/dashboard.css`, `docs/dashboard.js`, and `docs/kline.js`
 - `docs/data/dashboard.json`
 - `docs/intraday.js`
 - `docs/data/intraday.json`
@@ -39,7 +40,7 @@ Vercel configuration:
 Update workflow:
 
 1. Regenerate the sanitized dashboard payload locally with the private
-   entry-close reference publisher:
+   entry-close daily publisher:
    `.venv/bin/python scripts/build_entry_close_dashboard.py`
    The daily updater uses this same entry point. The legacy reproduction script
    is retained for research and is no longer the public snapshot generator.
@@ -54,17 +55,18 @@ Do not add a root `index.html`, `.nojekyll`, GitHub Pages settings, raw cache
 files, notebooks, model scripts, holdings, signal details, or backtest details
 to this public repository.
 
-The displayed backtest is the archived **entry-close, all-holiday-gap** version
-through `2026-09-22`: 159531 ETF annualized return **38.31%**, maximum drawdown
-**4.30%**, Calmar **8.90**, and 87 completed trades. The index uses the corrected
-signal-availability calculation (22.35% annualized). Metrics, component rows,
-equity curves, and historical trades share this fixed reference period and
-include idle trading days. Daily market candles and the entry-close observation
-calendar continue to refresh separately; the page labels both dates.
+The **entry-close, all-holiday-gap** backtest advances with each verified
+market close. The index series starts on 2018-06-01 and the 159531 ETF
+series starts on 2023-09-22. The daily calculation checks the original
+2026-09-22 archive for historical consistency. Both instruments include idle
+trading days. The index retains the corrected signal-availability and
+position-handoff logic. Daily and monthly NAV, metrics, component rows
+and completed index trades use the same closing date.
 
-The page labels the current daily-market date separately from intraday quote
-times. Performance assumes fills at historical open/close prices; after-close
-execution remains unverified.
+The overview switches between the ETF and index. Daily NAV can be
+downloaded as CSV. The trade review shows simulated index prices only.
+The snapshot date and the closing date are displayed separately. Historical
+open/close fills are assumed. Actual after-close execution remains unverified.
 
 ## Conditional intraday observations
 
@@ -110,7 +112,7 @@ Shanghai clock once a minute without requesting quotes outside an armed
 window, independently of the Mac's local timezone and DST. The Mac must remain
 awake, online and logged in. Private plans, fitted parameters, logs and snapshot
 archives stay under `.runtime/intraday/`; only sanitized public observations
-are published. Intraday data never changes daily bars or the frozen backtest.
+are published. Intraday data never changes daily bars or the closing-price backtest.
 
 ## Local shared market store
 

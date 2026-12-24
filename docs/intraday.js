@@ -70,7 +70,7 @@
         existing || "需要正式收盘复核后，才能确认下一交易日的执行安排。");
     }
 
-    let label = "今日无新开仓安排";
+    let label = historical ? "该日无新开仓安排" : "今日无新开仓安排";
     let tone = "neutral";
     let reasons = ["该快照没有间断腿的新开仓判断。"];
     let execution = "不因这条状态新增间断仓。";
@@ -111,29 +111,30 @@
     const scheduled = Date.parse(plan.scheduled_at);
     const end = Date.parse(`${plan.target_date}T15:00:00+08:00`);
     const expiredPlan = Number.isFinite(end) && now >= end;
-    const current = snap?.date === plan.target_date;
+    const current = !!snap && snap.date === plan.target_date;
     const captured = Date.parse(snap?.captured_at);
     const validUntil = Date.parse(snap?.valid_until);
     const expired = !!snap && Number.isFinite(validUntil) && now >= validUntil;
     const malformed = !!snap && (!Number.isFinite(captured) || !Number.isFinite(validUntil) || captured > now + 30000);
     const stale = !!snap && !expired && now - captured > 180000;
-    const historical = !!snap && (expired || !current);
-    const invalid = fetchFailed || malformed || (current && stale);
-    const active = current && snap?.status === "ready" && !historical && !invalid;
-    el("intradayPlan").textContent = plan.enabled
+    const historical = !!snap && (expired || expiredPlan || !current);
+    const mismatch = !!el("dailyReference").dataset.asOf && !!plan.as_of && plan.as_of !== el("dailyReference").dataset.asOf;
+    const invalid = mismatch || fetchFailed || malformed || (current && stale);
+    const active = plan.enabled && current && snap?.status === "ready" && !historical && !invalid;
+    el("intradayPlan").textContent = mismatch || fetchFailed ? "尾盘观察计划待同步。" : plan.enabled
       ? `${plan.target_date} 14:50（上海）已安排。监控原因：${(plan.reasons || []).join("；")}。`
       : plan.status === "blocked" ? `计划待补齐：${plan.reason || "历史数据或日历不足"}`
-        : `${plan.target_date || "下一交易日"} 未安排盘中抓取；晚间更新后重新检查候选条件。`;
-    el("intradayState").textContent = fetchFailed ? "更新暂不可用" : active ? "盘中预估"
+        : `${plan.target_date || "下一交易日"} 未安排尾盘观察，晚间更新后再检查下一交易日。`;
+    el("intradayState").textContent = mismatch ? "等待同步" : fetchFailed ? "更新暂不可用" : active ? "盘中预估"
       : invalid ? "数据待更新" : historical ? "历史快照"
         : snap?.status === "unavailable" ? "数据待确认"
           : plan.status === "blocked" ? "计划待补齐" : expiredPlan ? "本轮已结束"
             : plan.enabled ? now >= scheduled ? "等待当日快照" : "监控已安排" : "未安排盘中抓取";
     el("intradaySummary").classList.toggle("historical", historical || invalid);
-    el("intradaySummary").textContent = fetchFailed ? "最新记录读取失败，当前交易判断待确认。"
+    el("intradaySummary").textContent = mismatch ? "观察计划与日线日期暂未对齐，等待重新读取。" : fetchFailed ? "最新记录读取失败，当前交易判断待确认。"
       : malformed ? "快照时间无效，当前判断待确认。"
         : stale && current ? "快照已超过3分钟有效期，等待更新；以下不提供新的执行判断。"
-          : historical ? `以下为 ${snap.date} 的盘中快照记录，不是正式收盘确认或当前交易指令。${!current ? `下一观察日为 ${plan.target_date || "待定"}。` : ""}`
+          : historical ? `以下为 ${snap.date} 的历史快照，仅供复盘。当前安排见上方观察计划。`
             : active ? "以下以盘中快照近似收盘：先看各策略是否触发，再看对应的执行安排。"
               : snap ? "关键数据尚不完整，待确认；缺少数据不代表策略未触发。"
                 : "尚未取得本轮快照，不能判断是否触发；监控安排不等于交易信号。";
@@ -168,6 +169,9 @@
       notes.push(`${confirmation.date} 间断腿原始信号的正式日线复核：${action}。此复核不代表主策略已确认。`);
     }
     el("intradayNotes").textContent = notes.join(" ");
+    window.dispatchEvent(new CustomEvent("observation", {detail: {
+      plan, active, failed: fetchFailed, action: active ? snap.summary || "盘中预估" : ""
+    }}));
   }
 
   async function refresh() {
@@ -190,6 +194,7 @@
     }
   }
   refresh();
+  window.addEventListener("refresh-observation", refresh);
   window.addEventListener("dashboard-ready", () => { if (payload) render(payload); });
   setInterval(() => {
     if (payload) render(payload);
