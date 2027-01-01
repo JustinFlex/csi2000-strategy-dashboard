@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-30 21:09 CST",
-  "as_of": "2026-12-30",
+  "generated_at": "2027-01-01 13:52 CST",
+  "as_of": "2026-12-31",
   "display_version": "entry_close_daily",
   "backtest": {
-    "as_of": "2026-12-30",
+    "as_of": "2026-12-31",
     "label": "含节假日 · 当天收盘确认",
     "decision_basis": "entry_close",
     "round_trip_cost": 0.0005,
@@ -16,31 +16,31 @@
     ]
   },
   "decision": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "next_checkpoint": "2026-12-31",
     "target_entry_date": "2026-12-31",
     "target_exit_date": "2027-01-04",
-    "signal_date": null,
-    "action": "WAIT",
-    "predicted_gap_pct": null,
+    "signal_date": "2026-12-31",
+    "action": "NO_TRADE",
+    "predicted_gap_pct": -0.1715,
     "decision_basis": "entry_close",
-    "reason": "awaiting_signal_close"
+    "reason": "below_threshold"
   },
   "kpis": [
     {
       "label": "Next Action",
-      "value": "WAIT",
+      "value": "NO_TRADE",
       "sub": "target 2026-12-31"
     },
     {
       "label": "Hybrid Index Annualized",
-      "value": "22.37%",
+      "value": "22.35%",
       "sub": "信号时点修正口径"
     },
     {
       "label": "Hybrid ETF Annualized",
-      "value": "36.71%",
-      "sub": "159531 · 回测截至 2026-12-30"
+      "value": "36.66%",
+      "sub": "159531 · 回测截至 2026-12-31"
     },
     {
       "label": "Hybrid Index Calmar",
@@ -49,7 +49,7 @@
     },
     {
       "label": "Hybrid ETF Calmar",
-      "value": "8.53",
+      "value": "8.52",
       "sub": "89 笔已完成交易"
     }
   ],
@@ -59,11 +59,11 @@
       "type": "Theoretical",
       "component": "组合策略",
       "start": "2018-06-01",
-      "end": "2026-12-30",
-      "n_days": 2084,
+      "end": "2026-12-31",
+      "n_days": 2085,
       "years": "8.27",
       "trades": 179,
-      "ann_return": "22.37%",
+      "ann_return": "22.35%",
       "max_dd": "-5.47%",
       "calmar": "4.09",
       "sharpe": "2.17",
@@ -76,13 +76,13 @@
       "type": "Tradable",
       "component": "组合策略",
       "start": "2023-09-22",
-      "end": "2026-12-30",
-      "n_days": 791,
+      "end": "2026-12-31",
+      "n_days": 792,
       "years": "3.14",
       "trades": 89,
-      "ann_return": "36.71%",
+      "ann_return": "36.66%",
       "max_dd": "-4.30%",
-      "calmar": "8.53",
+      "calmar": "8.52",
       "sharpe": "2.43",
       "win_rate": "77.53%",
       "latest_nav": "2.6687",
@@ -95,13 +95,13 @@
       "type": "Tradable",
       "component": "组合策略",
       "start": "2023-09-22",
-      "end": "2026-12-30",
-      "n_days": 791,
+      "end": "2026-12-31",
+      "n_days": 792,
       "years": "3.14",
       "trades": 89,
-      "ann_return": "36.71%",
+      "ann_return": "36.66%",
       "max_dd": "-4.30%",
-      "calmar": "8.53",
+      "calmar": "8.52",
       "sharpe": "2.43",
       "win_rate": "77.53%",
       "latest_nav": "2.6687",
@@ -112,13 +112,13 @@
       "type": "Tradable",
       "component": "主策略单独",
       "start": "2023-09-22",
-      "end": "2026-12-30",
-      "n_days": 791,
+      "end": "2026-12-31",
+      "n_days": 792,
       "years": "3.14",
       "trades": 13,
-      "ann_return": "11.85%",
+      "ann_return": "11.84%",
       "max_dd": "-2.43%",
-      "calmar": "4.87",
+      "calmar": "4.86",
       "sharpe": "1.37",
       "win_rate": "92.31%",
       "latest_nav": "1.4213",
@@ -129,13 +129,13 @@
       "type": "Tradable",
       "component": "间断腿单独",
       "start": "2023-09-22",
-      "end": "2026-12-30",
-      "n_days": 791,
+      "end": "2026-12-31",
+      "n_days": 792,
       "years": "3.14",
       "trades": 83,
-      "ann_return": "22.89%",
+      "ann_return": "22.86%",
       "max_dd": "-6.11%",
-      "calmar": "3.75",
+      "calmar": "3.74",
       "sharpe": "1.92",
       "win_rate": "73.49%",
       "latest_nav": "1.9097",
@@ -146,11 +146,11 @@
       "type": "Theoretical",
       "component": "组合策略",
       "start": "2018-06-01",
-      "end": "2026-12-30",
-      "n_days": 2084,
+      "end": "2026-12-31",
+      "n_days": 2085,
       "years": "8.27",
       "trades": 179,
-      "ann_return": "22.37%",
+      "ann_return": "22.35%",
       "max_dd": "-5.47%",
       "calmar": "4.09",
       "sharpe": "2.17",
@@ -163,13 +163,13 @@
       "type": "Theoretical",
       "component": "主策略单独",
       "start": "2018-06-01",
-      "end": "2026-12-30",
-      "n_days": 2084,
+      "end": "2026-12-31",
+      "n_days": 2085,
       "years": "8.27",
       "trades": 27,
-      "ann_return": "7.81%",
+      "ann_return": "7.80%",
       "max_dd": "-2.48%",
-      "calmar": "3.15",
+      "calmar": "3.14",
       "sharpe": "1.49",
       "win_rate": "92.59%",
       "latest_nav": "1.8622",
@@ -180,11 +180,11 @@
       "type": "Theoretical",
       "component": "间断腿单独",
       "start": "2018-06-01",
-      "end": "2026-12-30",
-      "n_days": 2084,
+      "end": "2026-12-31",
+      "n_days": 2085,
       "years": "8.27",
       "trades": 165,
-      "ann_return": "14.75%",
+      "ann_return": "14.74%",
       "max_dd": "-5.70%",
       "calmar": "2.59",
       "sharpe": "1.64",
@@ -8949,6 +8949,10 @@
         {
           "date": "2026-12-30",
           "nav": 5.30788521
+        },
+        {
+          "date": "2026-12-31",
+          "nav": 5.30788521
         }
       ]
     },
@@ -12283,13 +12287,17 @@
         {
           "date": "2026-12-30",
           "nav": 2.6686508
+        },
+        {
+          "date": "2026-12-31",
+          "nav": 2.6686508
         }
       ]
     }
   ],
   "hybrid": {
     "eval_start": "2018-06-01",
-    "eval_end": "2026-12-30",
+    "eval_end": "2026-12-31",
     "candles": [
       {
         "date": "2018-06-01",
@@ -28962,6 +28970,14 @@
         "low": 2416.4392,
         "close": 2436.8224,
         "amount": 248873856.99
+      },
+      {
+        "date": "2026-12-31",
+        "open": 2432.6574,
+        "high": 2499.5891,
+        "low": 2432.6574,
+        "close": 2495.1291,
+        "amount": 236910559.14
       }
     ],
     "trades": [
@@ -31382,65 +31398,65 @@
     {
       "key": "csi1000",
       "source_file": "csi1000.csv",
-      "rows": 4127,
+      "rows": 4128,
       "start": "2010-01-04",
-      "end": "2026-12-30"
+      "end": "2026-12-31"
     },
     {
       "key": "csi2000",
       "source_file": "csi2000_index.csv",
-      "rows": 3161,
+      "rows": 3162,
       "start": "2013-12-31",
-      "end": "2026-12-30"
+      "end": "2026-12-31"
     },
     {
       "key": "csi300",
       "source_file": "index_daily_000300_SH.csv",
-      "rows": 4127,
+      "rows": 4128,
       "start": "2010-01-04",
-      "end": "2026-12-30"
+      "end": "2026-12-31"
     },
     {
       "key": "csi500",
       "source_file": "index_daily_000905_SH.csv",
-      "rows": 4127,
+      "rows": 4128,
       "start": "2010-01-04",
-      "end": "2026-12-30"
+      "end": "2026-12-31"
     },
     {
       "key": "etf159531",
       "source_file": "csi2000_etf.csv",
-      "rows": 795,
+      "rows": 796,
       "start": "2023-09-18",
-      "end": "2026-12-30"
+      "end": "2026-12-31"
     },
     {
       "key": "hsi",
       "source_file": "index_global_HSI.csv",
-      "rows": 4163,
+      "rows": 4164,
       "start": "2010-02-01",
-      "end": "2026-12-30"
+      "end": "2026-12-31"
     },
     {
       "key": "hktech",
       "source_file": "index_global_HKTECH.csv",
-      "rows": 1581,
+      "rows": 1582,
       "start": "2020-07-27",
-      "end": "2026-12-30"
+      "end": "2026-12-31"
     },
     {
       "key": "dji",
       "source_file": "index_global_DJI.csv",
-      "rows": 4164,
+      "rows": 4166,
       "start": "2010-07-01",
-      "end": "2026-12-29"
+      "end": "2026-12-31"
     },
     {
       "key": "ftse",
       "source_file": "index_global_FTSE.csv",
-      "rows": 4166,
+      "rows": 4168,
       "start": "2010-07-01",
-      "end": "2026-12-29"
+      "end": "2026-12-31"
     }
   ],
   "public_scope": "Published data includes aggregate strategy metrics, CSI2000 candles, and historical trade records."
